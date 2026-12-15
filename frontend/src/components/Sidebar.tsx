@@ -85,8 +85,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
         isCollapsed ? 'w-[76px]' : 'w-64'
       } bg-white text-slate-700 flex flex-col shrink-0 min-h-screen border-r border-slate-200/80 relative transition-all duration-200`}
     >
-      {/* Brand Logo & Name (S-Link clean style) */}
-      <div className={`h-16 flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-5 gap-3'} border-b border-slate-100`}>
+      {/* Brand Logo & Name (S-Link clean style, click to return home) */}
+      <button
+        type="button"
+        onClick={() => setCurrentTab('dashboard')}
+        title="Về Trang chủ tổng quan"
+        className={`w-full h-16 flex items-center ${isCollapsed ? 'justify-center px-2' : 'px-5 gap-3'} border-b border-slate-100 hover:bg-slate-50/70 transition-colors cursor-pointer text-left`}
+      >
         <div className="w-9 h-9 rounded-xl bg-[#D32F2F] flex items-center justify-center text-white font-bold shadow-xs shrink-0">
           <Warehouse className="w-5 h-5 text-white" />
         </div>
@@ -95,10 +100,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <h1 className="font-bold text-slate-900 text-sm tracking-tight leading-tight truncate">
               WMS Kho Phân Tán
             </h1>
-            <p className="text-[11px] text-[#D32F2F] font-semibold mt-0.5">PTIT • Nhóm 8</p>
           </div>
         )}
-      </div>
+      </button>
 
       {/* Nav Menu grouped like S-Link */}
       <nav className="px-3 py-4 flex-1 overflow-y-auto space-y-5">
