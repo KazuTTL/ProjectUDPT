@@ -789,8 +789,9 @@ export const DispatchesView: React.FC<DispatchesViewProps> = ({
                                   })}
                                 </select>
                                 {isOutOfStock && (
-                                  <div className="text-[10px] text-amber-700 font-medium mt-0.5">
-                                    ⚠️ Mặt hàng này hiện không có tồn kho tại ô kệ nào.
+                                  <div className="inline-flex items-center gap-1 text-[10px] text-amber-700 font-medium mt-0.5">
+                                    <ShieldAlert className="w-3 h-3 shrink-0" />
+                                    <span>Mặt hàng này hiện không có tồn kho tại ô kệ nào.</span>
                                   </div>
                                 )}
                               </td>
@@ -818,8 +819,9 @@ export const DispatchesView: React.FC<DispatchesViewProps> = ({
                                   )}
                                 </select>
                                 {selectedLoc && (
-                                  <div className="text-[10px] text-emerald-600 font-semibold mt-0.5">
-                                    ✓ Có sẵn {selectedLoc.soLuongKhaDung} sản phẩm tại ô này
+                                  <div className="inline-flex items-center gap-1 text-[10px] text-emerald-600 font-semibold mt-0.5">
+                                    <CheckCircle2 className="w-3 h-3 shrink-0" />
+                                    <span>Có sẵn {selectedLoc.soLuongKhaDung} sản phẩm tại ô này</span>
                                   </div>
                                 )}
                               </td>

@@ -605,7 +605,7 @@ export const TransfersView: React.FC<TransfersViewProps> = ({
 
                   {isPositionsSelected && hangHoaId && (!selectedSourceStock || selectedSourceStock.soLuongKhaDung <= 0) && (
                     <div className="mt-2 p-2 bg-rose-50 border border-rose-200 rounded-lg text-[11px] text-rose-700 flex items-start gap-1.5">
-                      <span className="shrink-0">❌</span>
+                      <XCircle className="w-3.5 h-3.5 shrink-0 mt-0.5 text-rose-600" />
                       <span>
                         Ô lưu trữ đang chọn hiện có <b>0 {donViTinh}</b> khả dụng cho sản phẩm <b>{selectedProduct?.tenHH}</b>. Vui lòng chọn sản phẩm khác có hàng trong ô này.
                       </span>

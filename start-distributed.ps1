@@ -7,8 +7,14 @@ Write-Host "KHOI DONG HE THONG QUAN LY KHO PHAN TAN WMS (DISTRIBUTED SYSTEM)" -F
 Write-Host "==================================================================" -ForegroundColor Cyan
 
 # 1. Khoi chay toan bo cum Container Docker
-Write-Host "`n[1/3] Dang khoi dong cac cum Container qua Docker Compose..." -ForegroundColor Yellow
-docker compose -f docker-compose.distributed.yml up -d --build
+Write-Host "`n[1/3] Dang build va khoi dong cac cum Container qua Docker Compose..." -ForegroundColor Yellow
+$env:COMPOSE_BAKE = "false"
+docker compose -f docker-compose.distributed.yml build
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "[ERROR] Loi khi build Docker images!" -ForegroundColor Red
+    exit 1
+}
+docker compose -f docker-compose.distributed.yml up -d
 
 if ($LASTEXITCODE -ne 0) {
     Write-Host "[ERROR] Loi khi khoi chay Docker Compose!" -ForegroundColor Red
@@ -39,8 +45,8 @@ $env:SITE_TARGET="CENTRAL"
 .\backend\node_modules\.bin\ts-node.cmd --project ./backend/tsconfig.json --transpile-only ./distributed/scripts/seed-distributed.ts
 
 # Seed Site 2: HN
-Write-Host "   -> Dang thiet lap CSDL Site 2 (Kho mien Bac - Cong 5432)..." -ForegroundColor White
-$env:DATABASE_URL="postgresql://postgres:postgres@localhost:5432/wms_hn_db?schema=public"
+Write-Host "   -> Dang thiet lap CSDL Site 2 (Kho mien Bac - Cong 5435)..." -ForegroundColor White
+$env:DATABASE_URL="postgresql://postgres:postgres@localhost:5435/wms_hn_db?schema=public"
 $env:SITE_TARGET="HN"
 .\backend\node_modules\.bin\prisma.cmd db push --schema=./backend/prisma/schema.prisma --accept-data-loss
 .\backend\node_modules\.bin\ts-node.cmd --project ./backend/tsconfig.json --transpile-only ./distributed/scripts/seed-distributed.ts
@@ -64,7 +70,7 @@ Write-Host "   - Database Primary: Port 5431 | Replica: Port 6431"
 Write-Host ""
 Write-Host "Site 2 (Kho mien Bac - Node HN):  http://localhost:8001" -ForegroundColor Cyan
 Write-Host "   - Load Balancer: Port 8001 (Dieu phoi hn_app_1 & hn_app_2)"
-Write-Host "   - Database Primary: Port 5432 | Replica: Port 6432"
+Write-Host "   - Database Primary: Port 5435 | Replica: Port 6432"
 Write-Host ""
 Write-Host "Site 3 (Kho mien Nam - Node HCM): http://localhost:8002" -ForegroundColor Cyan
 Write-Host "   - Load Balancer: Port 8002 (Dieu phoi hcm_app_1 & hcm_app_2)"
@@ -75,6 +81,8 @@ Write-Host "   - Topics: wms.inventory.events, wms.transfer.events, wms.sync.per
 Write-Host ""
 Write-Host "Dich vu dong bo lien Site (Kafka Sync Worker): http://localhost:5055/sync/status" -ForegroundColor Cyan
 Write-Host "   - Xem stream su kien Kafka truc tiep: http://localhost:5055/kafka/events" -ForegroundColor Gray
-Write-Host "Giao dien Frontend: http://localhost:5173 (Chuyen doi Site ngay tren Header)" -ForegroundColor Yellow
+Write-Host "Giao dien Frontend (Docker): http://localhost:5173 (Chuyen doi Site ngay tren Header)" -ForegroundColor Yellow
+Write-Host "   - Tru so chinh (Central): http://localhost:3000" -ForegroundColor Gray
+Write-Host "   - Kho mien Bac (HN):      http://localhost:3001" -ForegroundColor Gray
+Write-Host "   - Kho mien Nam (HCM):     http://localhost:3002" -ForegroundColor Gray
 Write-Host "------------------------------------------------------------------" -ForegroundColor Gray
-Write-Host "De mo giao dien Web, chay lenh: cd frontend; npm install; npm run dev" -ForegroundColor Green

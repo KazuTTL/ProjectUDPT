@@ -373,7 +373,7 @@ export const App: React.FC = () => {
   const activeAlertsCount = alerts.filter((a) => a.trangThai === 'CHUA_XU_LY').length;
 
   return (
-    <div className="flex min-h-screen bg-slate-100 font-sans">
+    <div className="flex min-h-screen bg-[#F5F6FA] font-sans text-slate-800">
       {/* Toast Notification */}
       {toast && (
         <div className={`fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl shadow-xl text-white text-xs font-bold transition-all animate-in slide-in-from-bottom-3 ${toast.type === 'error' ? 'bg-rose-600' : 'bg-slate-900 border border-slate-700'
@@ -513,7 +513,7 @@ export const App: React.FC = () => {
           </div>
         </>
       ) : (
-        <div className="flex-1 flex items-center justify-center bg-slate-100 min-h-screen" />
+        <div className="flex-1 flex items-center justify-center bg-[#F5F6FA] min-h-screen" />
       )}
 
       {/* Login & Role Switcher Modal */}

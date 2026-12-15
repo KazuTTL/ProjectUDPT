@@ -193,7 +193,7 @@ services:
       POSTGRES_DB: wms_hn_db
       TZ: Asia/Ho_Chi_Minh
     ports:
-      - "5432:5432"
+      - "5435:5432"
     volumes:
       - vol_hn_primary:/var/lib/postgresql/data
       - ./distributed/scripts/init-replication.sh:/docker-entrypoint-initdb.d/00-init-repl.sh:ro
@@ -493,5 +493,30 @@ services:
       - "8080:8080"
     depends_on:
       - kafka
+    networks:
+      - wms-distributed-net
+
+  # =========================================================================
+  # GIAO DIỆN WEB FRONTEND (REACT + NGINX TRONG DOCKER)
+  # Truy cập đa site qua :5173 hoặc khóa cứng từng site qua :3000 / :3001 / :3002
+  # =========================================================================
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_SINGLE_NODE_PROXY: "false"
+        NGINX_CONF: nginx.distributed.conf
+    container_name: wms_frontend
+    restart: always
+    ports:
+      - "5173:80"
+      - "3000:80"
+      - "3001:80"
+      - "3002:80"
+    depends_on:
+      - lb_central
+      - lb_hn
+      - lb_hcm
     networks:
       - wms-distributed-net

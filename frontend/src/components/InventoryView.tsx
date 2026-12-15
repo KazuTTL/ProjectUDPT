@@ -575,8 +575,9 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                     if (adjustQty > maxCap) {
                       return (
                         <div className="mt-2 flex items-center gap-1.5 p-2 bg-rose-50 border border-rose-300 rounded-lg text-rose-800 text-[11px] font-semibold animate-pulse">
+                          <Info className="w-3.5 h-3.5 shrink-0 text-rose-600" />
                           <span>
-                            ⚠️ Vượt quá hạn mức: Vị trí "{targetSlot.maViTri}" có sức chứa tối đa là {targetSlot.sucChua} sản phẩm{otherItems > 0 ? ` (đã chứa ${otherItems} sản phẩm khác)` : ''}. Không thể lưu trữ quá {maxCap} sản phẩm!
+                            Vượt quá hạn mức: Vị trí "{targetSlot.maViTri}" có sức chứa tối đa là {targetSlot.sucChua} sản phẩm{otherItems > 0 ? ` (đã chứa ${otherItems} sản phẩm khác)` : ''}. Không thể lưu trữ quá {maxCap} sản phẩm!
                           </span>
                         </div>
                       );

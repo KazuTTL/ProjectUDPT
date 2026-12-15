@@ -6,7 +6,6 @@ export interface SiteConfig {
   shortName: string;
   url: string;
   lbPort: number;
-  icon: string;
   badgeColor: string;
 }
 
@@ -17,7 +16,6 @@ export const SITES: SiteConfig[] = [
     shortName: 'Trụ sở chính (Tổng hợp)',
     url: 'http://localhost:8000/api',
     lbPort: 8000,
-    icon: '🏢',
     badgeColor: 'bg-indigo-50 text-indigo-700 border-indigo-200',
   },
   {
@@ -26,7 +24,6 @@ export const SITES: SiteConfig[] = [
     shortName: 'Kho miền Bắc (HN)',
     url: 'http://localhost:8001/api',
     lbPort: 8001,
-    icon: '🏛️',
     badgeColor: 'bg-emerald-50 text-emerald-700 border-emerald-200',
   },
   {
@@ -35,7 +32,6 @@ export const SITES: SiteConfig[] = [
     shortName: 'Kho miền Nam (HCM)',
     url: 'http://localhost:8002/api',
     lbPort: 8002,
-    icon: '🏬',
     badgeColor: 'bg-amber-50 text-amber-700 border-amber-200',
   },
   {
@@ -44,7 +40,6 @@ export const SITES: SiteConfig[] = [
     shortName: 'Cục bộ (:5000)',
     url: '/api',
     lbPort: 5000,
-    icon: '💻',
     badgeColor: 'bg-slate-50 text-slate-700 border-slate-200',
   },
 ];
