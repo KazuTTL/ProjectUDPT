@@ -3,6 +3,10 @@ version: '3.8'
 networks:
   wms-distributed-net:
     driver: bridge
+    ipam:
+      config:
+        - subnet: 172.29.0.0/16
+          gateway: 172.29.0.1
 
 volumes:
   vol_central_primary:
@@ -36,7 +40,8 @@ services:
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
     networks:
-      - wms-distributed-net
+      wms-distributed-net:
+        ipv4_address: 172.29.0.10
 
   # =========================================================================
   # SITE 1: TRỤ SỞ CHÍNH - BÁO CÁO TỔNG HỢP & DANH MỤC DÙNG CHUNG
@@ -72,7 +77,8 @@ services:
       retries: 15
       start_period: 10s
     networks:
-      - wms-distributed-net
+      wms-distributed-net:
+        ipv4_address: 172.29.0.21
 
   # Database Cluster Trung Tâm: DB Replica (Streaming Replication)
   db_central_replica:
@@ -104,7 +110,8 @@ services:
         fi
         exec docker-entrypoint.sh postgres -c hot_standby=on
     networks:
-      - wms-distributed-net
+      wms-distributed-net:
+        ipv4_address: 172.29.0.22
 
   # Central API 1
   central_app_1:
@@ -134,7 +141,8 @@ services:
       kafka:
         condition: service_started
     networks:
-      - wms-distributed-net
+      wms-distributed-net:
+        ipv4_address: 172.29.0.23
 
   # Central API 2
   central_app_2:
@@ -161,7 +169,8 @@ services:
       kafka:
         condition: service_started
     networks:
-      - wms-distributed-net
+      wms-distributed-net:
+        ipv4_address: 172.29.0.24
 
   # Load Balancer Site 1 (Nginx cổng 8000)
   lb_central:
@@ -176,7 +185,8 @@ services:
       - central_app_1
       - central_app_2
     networks:
-      - wms-distributed-net
+      wms-distributed-net:
+        ipv4_address: 172.29.0.25
 
   # =========================================================================
   # SITE 2: KHO MIỀN BẮC - NODE HN
@@ -212,7 +222,8 @@ services:
       retries: 15
       start_period: 10s
     networks:
-      - wms-distributed-net
+      wms-distributed-net:
+        ipv4_address: 172.29.0.31
 
   # Database Cluster HN: DB Replica (Streaming Replication)
   db_hn_replica:
@@ -244,7 +255,8 @@ services:
         fi
         exec docker-entrypoint.sh postgres -c hot_standby=on
     networks:
-      - wms-distributed-net
+      wms-distributed-net:
+        ipv4_address: 172.29.0.32
 
   # Local App 1 HN
   hn_app_1:
@@ -271,7 +283,8 @@ services:
       kafka:
         condition: service_started
     networks:
-      - wms-distributed-net
+      wms-distributed-net:
+        ipv4_address: 172.29.0.33
 
   # Local App 2 HN
   hn_app_2:
@@ -298,7 +311,8 @@ services:
       kafka:
         condition: service_started
     networks:
-      - wms-distributed-net
+      wms-distributed-net:
+        ipv4_address: 172.29.0.34
 
   # Load Balancer Site 2 (Nginx cổng 8001)
   lb_hn:
@@ -313,7 +327,8 @@ services:
       - hn_app_1
       - hn_app_2
     networks:
-      - wms-distributed-net
+      wms-distributed-net:
+        ipv4_address: 172.29.0.35
 
   # =========================================================================
   # SITE 3: KHO MIỀN NAM - NODE HCM
@@ -349,7 +364,8 @@ services:
       retries: 15
       start_period: 10s
     networks:
-      - wms-distributed-net
+      wms-distributed-net:
+        ipv4_address: 172.29.0.41
 
   # Database Cluster HCM: DB Replica (Streaming Replication)
   db_hcm_replica:
@@ -381,7 +397,8 @@ services:
         fi
         exec docker-entrypoint.sh postgres -c hot_standby=on
     networks:
-      - wms-distributed-net
+      wms-distributed-net:
+        ipv4_address: 172.29.0.42
 
   # Local App 1 HCM
   hcm_app_1:
@@ -408,7 +425,8 @@ services:
       kafka:
         condition: service_started
     networks:
-      - wms-distributed-net
+      wms-distributed-net:
+        ipv4_address: 172.29.0.43
 
   # Local App 2 HCM
   hcm_app_2:
@@ -435,7 +453,8 @@ services:
       kafka:
         condition: service_started
     networks:
-      - wms-distributed-net
+      wms-distributed-net:
+        ipv4_address: 172.29.0.44
 
   # Load Balancer Site 3 (Nginx cổng 8002)
   lb_hcm:
@@ -450,7 +469,8 @@ services:
       - hcm_app_1
       - hcm_app_2
     networks:
-      - wms-distributed-net
+      wms-distributed-net:
+        ipv4_address: 172.29.0.45
 
   # =========================================================================
   # DỊCH VỤ ĐỒNG BỘ LIÊN SITE QUA KAFKA (CROSS-SITE SYNC WORKER)
@@ -476,7 +496,8 @@ services:
       - lb_hn
       - lb_hcm
     networks:
-      - wms-distributed-net
+      wms-distributed-net:
+        ipv4_address: 172.29.0.51
 
   # =========================================================================
   # CÔNG CỤ QUAN SÁT KAFKA TRỰC QUAN (KAFBAT UI)
@@ -494,7 +515,8 @@ services:
     depends_on:
       - kafka
     networks:
-      - wms-distributed-net
+      wms-distributed-net:
+        ipv4_address: 172.29.0.52
 
   # =========================================================================
   # GIAO DIỆN WEB FRONTEND (REACT + NGINX TRONG DOCKER)
@@ -519,4 +541,5 @@ services:
       - lb_hn
       - lb_hcm
     networks:
-      - wms-distributed-net
+      wms-distributed-net:
+        ipv4_address: 172.29.0.53

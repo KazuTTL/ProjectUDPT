@@ -44,6 +44,15 @@ export const Header: React.FC<HeaderProps> = ({
   const lockInfo = isSiteLocked(user);
   const unreadNotifCount = notifications.filter((n) => !readNotificationIds.includes(n.id)).length;
 
+  const getCompactLockLabel = (reason?: string) => {
+    if (!reason) return 'Khóa Site';
+    const portMatch = reason.match(/Cổng\s+\d+/i);
+    if (portMatch) return portMatch[0];
+    if (reason.includes('HN')) return 'Kho HN';
+    if (reason.includes('HCM')) return 'Kho HCM';
+    return reason;
+  };
+
   useEffect(() => {
     const handleNodeInfo = (event: any) => {
       if (event.detail) {
@@ -113,24 +122,27 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header className="h-16 bg-white/95 backdrop-blur-xs border-b border-slate-200/80 px-5 flex items-center justify-between gap-4 shrink-0 sticky top-0 z-20">
       {/* Cụm chọn Site phân tán & Hiển thị Node phục vụ */}
-      <div className="flex items-center gap-2.5 min-w-0 flex-1">
+      <div className="flex items-center gap-2 min-w-0 flex-1 overflow-hidden">
         {/* Phân định theo Cổng / Tài khoản */}
-        <div className="flex items-center gap-2 bg-slate-50/90 border border-slate-200 rounded-xl px-3 py-1.5 min-w-0 max-w-[360px] transition-colors hover:border-slate-300">
+        <div className="flex items-center gap-2 bg-slate-50/90 border border-slate-200 rounded-xl px-2.5 py-1.5 min-w-0 max-w-[340px] overflow-hidden transition-colors hover:border-slate-300">
           <Network className="w-4 h-4 text-[#D32F2F] shrink-0" />
-          <span className="text-xs font-medium text-slate-500 hidden sm:inline whitespace-nowrap">Chi nhánh:</span>
+          <span className="text-xs font-medium text-slate-500 hidden sm:inline whitespace-nowrap shrink-0">Chi nhánh:</span>
 
           {lockInfo.locked ? (
             /* Khi bị khóa theo cổng hoặc theo tài khoản nhân viên kho */
-            <div className="flex items-center gap-1.5 min-w-0">
-              <span className="text-xs font-semibold text-slate-800 truncate">
+            <div className="flex items-center gap-1.5 min-w-0 flex-1 overflow-hidden">
+              <span
+                className="text-xs font-semibold text-slate-800 truncate min-w-0"
+                title={activeSite.shortName}
+              >
                 {activeSite.shortName}
               </span>
               <span
                 className="inline-flex items-center gap-1 text-[10px] bg-amber-50 text-amber-800 border border-amber-200 px-1.5 py-0.5 rounded-md font-mono font-semibold whitespace-nowrap shrink-0"
                 title={`Khóa cứng theo ${lockInfo.reason}`}
               >
-                <Lock className="w-3 h-3 text-amber-600" />
-                {lockInfo.reason}
+                <Lock className="w-3 h-3 text-amber-600 shrink-0" />
+                {getCompactLockLabel(lockInfo.reason)}
               </span>
             </div>
           ) : (
@@ -138,7 +150,7 @@ export const Header: React.FC<HeaderProps> = ({
             <select
               value={activeSite.id}
               onChange={(e) => handleSiteSelect(e.target.value)}
-              className="bg-transparent text-xs font-semibold text-slate-800 outline-none cursor-pointer pr-1 truncate min-w-0"
+              className="bg-transparent text-xs font-semibold text-slate-800 outline-none cursor-pointer pr-1 truncate min-w-0 flex-1"
               aria-label="Chọn chi nhánh làm việc"
             >
               {SITES.slice(0, 3).map((site) => (
